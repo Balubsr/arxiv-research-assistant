@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Project data
+data/
+
+# Test artifacts
+tests/__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
