@@ -233,3 +233,6 @@ tests/__pycache__/
 htmlcov/
 
 *.ipynb
+
+
+.vscode
