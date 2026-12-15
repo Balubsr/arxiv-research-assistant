@@ -235,4 +235,4 @@ htmlcov/
 *.ipynb
 
 
-.vscode
+.vscode/
