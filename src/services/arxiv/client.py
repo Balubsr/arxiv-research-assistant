@@ -228,10 +228,10 @@ class ArxivClient:
     def _get_pdf_url(self, entry: ET.Element) -> str:
         for link in entry.findall("atom:link", self.namespaces):
             if link.get("type") == "application/pdf":
-                url =link.get("herf", "")
+                url =link.get("href", "")
 
                 if url.startswith("http://arxiv.org/"):
-                    url = url.replace("http://arxiv.org/", "htpps://arxiv.org/")
+                    url = url.replace("http://arxiv.org/", "https://arxiv.org/")
 
                 return url
 
