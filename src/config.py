@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
-from typing import Literal, List, Optional
+from typing import Any, Literal, List, Optional
+from typing_extensions import Self
 
 
 from pydantic import Field, field_validator
@@ -35,8 +36,7 @@ class ArxivSettings(BaseConfigSettings):
             frozen = True,            
             case_sensitive=False,
         )
-
-
+    
     base_url: str ="https://export.arxiv.org/api/query"
     pdf_cache_dir: str = "./data/arxiv_pdfs"
     rate_limit_delay: float = 3.0
@@ -47,7 +47,6 @@ class ArxivSettings(BaseConfigSettings):
     download_retry_delay_base: float = 5.0
     max_concurrent_downloads: int = 5
     max_concurrent_parsing: int = 1
-
 
     namespaces: dict = {
         "atom": "http://www.w3.org/2005/Atom",
@@ -80,12 +79,24 @@ class PDFParserSettings(BaseConfigSettings):
 
 
 
+
 class Settings(BaseConfigSettings):
 
-    arxiv: ArxivSettings = Field(default_factory=ArxivSettings)
+    postgres_database_url: str = "postgresql://rag_user:rag_password@localhost:5432/rag_db"
+    postgres_echo_sql: bool = False
+    postgres_pool_size: int = 20
+    postgres_max_overflow: int = 0
 
+    arxiv: ArxivSettings = Field(default_factory=ArxivSettings)
     pdf_parser: PDFParserSettings = Field(default_factory=PDFParserSettings)
 
+
+    @field_validator("postgres_database_url")
+    @classmethod
+    def validate_database_url(cls, v: str) -> str:
+        if not (v.startswith("postgresql://") or v.startswith("postgresql+psycopg2://")):
+            raise ValueError("Database URL must start with 'postgresql://' or 'postgresql+psycopg2://'")
+        return v
 
 
 def get_settings() -> Settings:
